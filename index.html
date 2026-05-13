@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bKash Scam Report | Alex Hunter</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#0c0c0c,#1b1b1b);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+color:#fff;
+overflow-x:hidden;
+}
+
+.container{
+width:95%;
+max-width:420px;
+background:rgba(30,30,30,0.85);
+border-radius:25px;
+padding:70px 25px 40px 25px;
+text-align:center;
+backdrop-filter:blur(18px);
+border:2px solid #e2136e;
+box-shadow:0 10px 30px rgba(255,42,135,0.7),0 0 50px #e2136e inset;
+position:relative;
+margin-top:50px;
+}
+
+.logo{
+width:85px;
+position:absolute;
+top:-45px;
+left:50%;
+transform:translateX(-50%);
+filter:drop-shadow(0 0 20px #e2136e);
+animation:floatLogo 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatLogo{
+0%{transform:translateX(-50%) translateY(0)}
+100%{transform:translateX(-50%) translateY(-10px)}
+}
+
+h2{
+font-size:22px;
+color:#ff2a87;
+text-shadow:0 0 15px #ff2a87;
+margin-bottom:25px;
+margin-top:10px;
+font-weight:600;
+}
+
+input{
+width:100%;
+padding:13px;
+margin:10px 0;
+border-radius:12px;
+border:1px solid #ff2a87;
+background:rgba(40,40,40,0.85);
+color:#fff;
+font-size:14px;
+outline:none;
+}
+
+input:focus{
+border-color:#ff72b0;
+box-shadow:0 0 12px #ff72b0;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:15px;
+border:none;
+border-radius:12px;
+background:linear-gradient(90deg,#e2136e,#ff2a87);
+color:#fff;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+box-shadow:0 0 15px #ff2a87;
+}
+
+button:hover{
+box-shadow:0 0 25px #ff2a87;
+transform:scale(1.02);
+}
+
+.telegram{
+margin-top:20px;
+display:flex;
+justify-content:center;
+cursor:pointer;
+}
+
+.telegram img{
+width:32px;
+}
+
+.footer{
+margin-top:28px;
+font-size:16px;
+color:#ff2a87;
+text-shadow:0 0 10px #ff2a87;
+font-weight:600;
+text-align:center;
+line-height:1.6;
+}
+
+.author{
+display:block;
+margin-top:10px;
+font-size:18px;
+color:#ff72b0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<img class="logo" src="https://g.top4top.io/p_37265ltl16.png">
+
+<h2>বিকাশ প্রতারকের বিরুদ্ধে একশন</h2>
+
+<form id="reportForm">
+
+<input type="text" id="name" placeholder="আপনার নাম" required>
+
+<input type="text" id="yournumber" placeholder="আপনার বিকাশ নাম্বার" required>
+
+<input type="text" id="number" placeholder="প্রতারকের বিকাশ নাম্বার" required>
+
+<input type="text" id="txid" placeholder="বিকাশ ট্রানজেকশন আইডি" required>
+
+<input type="number" id="amount" placeholder="কত টাকা স্কাম করেছে" required>
+
+<input type="file" id="screenshot" accept="image/*" required>
+
+<button type="submit">✆ Report Now</button>
+
+</form>
+
+<div class="telegram" onclick="window.open('https://t.me/alexhuntercct')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg">
+</div>
+
+<div class="footer">
+SCAM NOT ALLOW 🚫 <br>
+PROTECT EVERYONE! ✅
+<span class="author">ALEX HUNTER</span>
+</div>
+
+</div>
+
+<script>
+
+const token = "8609955855:AAH1QweKKmqE0Ebou_lSkVjNVZJeymYAlqw";
+const chat_id = "6776571573";
+
+document.getElementById("reportForm").addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+let name=document.getElementById("name").value;
+let yournumber=document.getElementById("yournumber").value;
+let number=document.getElementById("number").value;
+let txid=document.getElementById("txid").value;
+let amount=document.getElementById("amount").value;
+let file=document.getElementById("screenshot").files[0];
+
+let caption =
+"🚨 BKASH SCAM REPORT 🚨\n\n"+
+"👤 Name : "+name+"\n"+
+"📞 Your Number : "+yournumber+"\n"+
+"🚫 Scammer Number : "+number+"\n"+
+"🧾 TxID : "+txid+"\n"+
+"💰 Amount : "+amount+" BDT";
+
+let formData = new FormData();
+formData.append("chat_id", chat_id);
+formData.append("caption", caption);
+formData.append("photo", file);
+
+fetch(`https://api.telegram.org/bot${token}/sendPhoto`,{
+method:"POST",
+body:formData
+})
+.then(()=>alert("Report Sent Successfully"))
+.catch(()=>alert("Error Sending Report"));
+
+});
+
+</script>
+
+</body>
+</html>
